@@ -14,38 +14,92 @@
       <p>Jednoduchý příklad HTML stránky s externím CSS souborem.</p>
     </header>
 
-    <main>
-      <section>
-        <h2>O mně</h2>
-        <p>
-          Tohle je prostor, kde můžete napsat něco o sobě nebo o projektu.
-        </p>
-        <p>
-          Můžete přidat další odstavec textu, obrázky, odkazy nebo cokoliv
-          potřebujete.
-        </p>
-      </section>
+    <main class="tree">
+      <h2>Moje úložiště</h2>
 
-      <section>
-        <h2>Obsah</h2>
-        <ul>
-          <li>Krátký popis toho, co stránka nabízí</li>
-          <li>Seznam vašich služeb nebo produktů</li>
-          <li>Odkazy na další důležité stránky</li>
-        </ul>
-      </section>
+      <div class="tree-node">
+        <button
+          type="button"
+          class="tree-toggle"
+          aria-expanded="false"
+          data-target="projekt-a"
+        >
+          📁 Projekt A
+        </button>
+        <div id="projekt-a" class="tree-children" hidden>
+          <div class="tree-node">
+            <button
+              type="button"
+              class="tree-toggle"
+              aria-expanded="false"
+              data-target="projekt-a-dokumenty"
+            >
+              📁 Dokumenty
+            </button>
+            <div id="projekt-a-dokumenty" class="tree-children" hidden>
+              <button type="button" class="tree-leaf">📄 Zadání.pdf</button>
+              <button type="button" class="tree-leaf">📄 Poznámky.txt</button>
+            </div>
+          </div>
 
-      <section>
-        <h2>Kontakt</h2>
-        <p>
-          Máte-li jakékoli dotazy, neváhejte mě kontaktovat.
-        </p>
-        <a class="button" href="mailto:example@example.com">Napište mi</a>
-      </section>
+          <div class="tree-node">
+            <button
+              type="button"
+              class="tree-toggle"
+              aria-expanded="false"
+              data-target="projekt-a-zdroje"
+            >
+              📁 Zdrojové kódy
+            </button>
+            <div id="projekt-a-zdroje" class="tree-children" hidden>
+              <button type="button" class="tree-leaf">📄 index.js</button>
+              <button type="button" class="tree-leaf">📄 api.js</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-node">
+        <button
+          type="button"
+          class="tree-toggle"
+          aria-expanded="false"
+          data-target="projekt-b"
+        >
+          📁 Projekt B
+        </button>
+        <div id="projekt-b" class="tree-children" hidden>
+          <button type="button" class="tree-leaf">📄 README.md</button>
+          <button type="button" class="tree-leaf">📄 roadmap.xlsx</button>
+        </div>
+      </div>
     </main>
 
     <footer>
-      &copy; 2023 Moje jednoduchá stránka. Všechna práva vyhrazena.
+      &copy; 2025 OIN. Všechna práva vyhrazena.
     </footer>
+
+    <script>
+      document.querySelectorAll('.tree-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+          const target = document.getElementById(button.dataset.target);
+          if (!target) return;
+
+          const willExpand = target.hidden;
+          button.setAttribute('aria-expanded', String(willExpand));
+          target.hidden = !willExpand;
+
+          if (!willExpand) {
+            target.querySelectorAll('.tree-toggle').forEach((childToggle) => {
+              const childTarget = document.getElementById(childToggle.dataset.target);
+              childToggle.setAttribute('aria-expanded', 'false');
+              if (childTarget) {
+                childTarget.hidden = true;
+              }
+            });
+          }
+        });
+      });
+    </script>
   </body>
 </html>
